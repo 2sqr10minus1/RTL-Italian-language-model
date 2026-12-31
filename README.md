@@ -35,6 +35,63 @@ Instead of designing a general-purpose processor, the project focuses on impleme
 - Language model output projection
 - Autoregressive token generation
 
+## Model Overview
+
+TinyGPT-IT Stories is a compact, character-level Italian language model based on a causal Transformer decoder architecture.
+
+The model was developed as an experimental platform for exploring the mapping of autoregressive language-model inference onto dedicated digital hardware using Verilog RTL.
+
+Unlike conventional language models that use subword tokenization (such as BPE), TinyGPT-IT operates directly on individual characters. Each character is treated as one token.
+
+### Model Specifications
+
+| Property | Configuration |
+|---|---|
+| Model Name | TinyGPT-IT Stories |
+| Model Type | Character-level Transformer Decoder |
+| Language | Italian |
+| Task | Autoregressive Text Generation |
+| Total Parameters | 538,923 (~539K) |
+| Vocabulary Size | 43 |
+| Transformer Layers | 2 |
+| Hidden Dimension | 128 |
+| Attention Heads | 4 |
+| Head Dimension | 32 |
+| FFN Hidden Dimension | 512 |
+| Maximum Context Length | 1024 characters |
+| Positional Encoding | Learned |
+| Output Head | Linear, untied |
+| Attention Mechanism | Causal Self-Attention |
+| Inference Strategy | Autoregressive Generation |
+
+### Training Configuration
+
+The model was trained on a deliberately small dataset consisting of 10 Italian short stories.
+
+The training objective was to investigate whether a compact Transformer could memorize and autoregressively reproduce complete stories from their initial words.
+
+| Property | Value |
+|---|---:|
+| Training Stories | 10 |
+| Total Training Characters | 5,384 |
+| Batch Size | 5 |
+| Maximum Epochs | 3,000 |
+| Optimizer | AdamW |
+| Learning Rate | 0.002 |
+| Target Training Loss | 0.01 |
+
+The training process uses an early-stopping condition based on achieving correct character predictions across all training stories.
+
+### Hardware Implementation
+
+The trained model's inference architecture was translated into Verilog RTL.
+
+The hardware implementation uses INT16 weights and INT32 activations, with a 16-lane multiply-accumulate datapath and a KV cache for autoregressive attention.
+
+The project focuses on exploring the hardware execution of a compact Transformer rather than building a general-purpose language model.
+
+*Note: Since this is a character-level model, throughput measurements are expressed in character-level tokens per second. They should not be directly interpreted as conventional BPE-token throughput.*
+
 The resulting design is a dedicated Transformer inference architecture written in Verilog.
 
 ## 2. Hardware Architecture

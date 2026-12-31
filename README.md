@@ -5,7 +5,13 @@
 The project explores the implementation of a tiny Transformer language model as a dedicated hardware inference engine using Verilog RTL.
 
 The original Italian language model was first trained and tested in software. Its inference throughput was approximately **280 tokens/s** in the regular software implementation. The next step was to translate its core Transformer inference architecture into synthesizable-style Verilog RTL, exploring how a small language model could operate as an independent Language Processing Unit (LPU), rather than relying on a conventional CPU or GPU execution pipeline.
-<img width="1516" height="1120" alt="image" src="https://github.com/user-attachments/assets/767e699d-4fdf-4708-b91e-a05874f23ed4" />
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/767e699d-4fdf-4708-b91e-a05874f23ed4"
+    width="600"
+    alt="TinyGPT-IT RTL Architecture"
+  />
+</p>
 The project is intended as an architectural exploration of dedicated Transformer inference hardware.
 
 ## 1. Project Origin
@@ -100,17 +106,17 @@ Autoregressive Transformer inference becomes increasingly expensive as the conte
 
 For the current RTL architecture, the estimated token execution cycle count is:
 
-\[
+$$
 C_{\mathrm{token}} = 29754 + 32L
-\]
+$$
 
 where \(L\) represents the current context length in tokens.
 
 Assuming a 500 MHz clock:
 
-\[
-TPS = \frac{500,000,000}{29754+32L}
-\]
+$$
+\mathrm{TPS} = \frac{500,000,000}{29754 + 32L}
+$$
 
 The following results are theoretical estimates based on the current FSM schedule and ideal memory access assumptions.
 

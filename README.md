@@ -1,5 +1,9 @@
 # TinyGPT-IT: A Transformer-Based Language Model Implemented in Verilog
 
+**Estimated peak hardware throughput: ~16,800 tokens/s at 500 MHz, theoretically achieving approximately 60× the throughput of the software model (~280 tokens/s).**
+
+*Note: Hardware throughput is a theoretical estimate derived from the current RTL execution-cycle model under a short-context condition (L = 1), not a measured silicon result. The software baseline is approximately 280 tokens/s.*
+
 **An experimental Tiny LPU architecture for autoregressive language model inference.**
 
 The project explores the implementation of a tiny Transformer language model as a dedicated hardware inference engine using Verilog RTL.

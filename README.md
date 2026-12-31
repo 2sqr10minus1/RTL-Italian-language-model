@@ -35,8 +35,6 @@ Instead of designing a general-purpose processor, the project focuses on impleme
 - Language model output projection
 - Autoregressive token generation
 
-## Model Overview
-
 TinyGPT-IT Stories is a compact, character-level Italian language model based on a causal Transformer decoder architecture.
 
 The model was developed as an experimental platform for exploring the mapping of autoregressive language-model inference onto dedicated digital hardware using Verilog RTL.
